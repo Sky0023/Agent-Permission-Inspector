@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "files": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/home/demo"
+      ],
+      "env": {
+        "SERVICE_TOKEN": "synthetic-value"
+      }
+    },
+    "calendar": {
+      "url": "https://example.invalid/mcp"
+    }
+  }
+}

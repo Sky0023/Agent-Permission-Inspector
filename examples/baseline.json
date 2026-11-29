@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "files": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/home/demo/agent-share"
+      ]
+    },
+    "calendar": {
+      "url": "https://example.invalid/mcp"
+    }
+  }
+}

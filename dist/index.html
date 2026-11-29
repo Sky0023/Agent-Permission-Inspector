@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Agent Permission Inspector</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">MCP CONFIGURATION REVIEW</p>
+      <h1>Agent Permission Inspector</h1>
+      <p>Review what an integration is configured to access before you enable it.</p>
+    </header>
+    <section class="panel" aria-labelledby="inputs-title">
+      <div class="section-head">
+        <h2 id="inputs-title">Configurations</h2>
+        <button type="button" id="sample" class="secondary">Load example</button>
+      </div>
+      <p class="hint">Paste or select JSON with an <code>mcpServers</code> object. Analysis runs in this tab.</p>
+      <div class="editors">
+        <div>
+          <label for="proposed">Proposed configuration</label>
+          <textarea id="proposed" rows="10" spellcheck="false" autocomplete="off" placeholder='{"mcpServers": {}}'></textarea>
+          <input id="proposed-file" type="file" accept=".json,application/json" aria-label="Choose proposed configuration file">
+        </div>
+        <div>
+          <label for="baseline">Baseline <span class="optional">optional</span></label>
+          <textarea id="baseline" rows="10" spellcheck="false" autocomplete="off" placeholder="Add your current configuration to see what changes."></textarea>
+          <input id="baseline-file" type="file" accept=".json,application/json" aria-label="Choose baseline configuration file">
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" id="inspect">Inspect configuration</button>
+        <button type="button" id="reset" class="secondary">Clear</button>
+        <p id="status" role="status"></p>
+      </div>
+    </section>
+    <section id="results" class="panel" hidden aria-labelledby="results-title">
+      <div class="section-head">
+        <h2 id="results-title">Inspection results</h2>
+        <button type="button" id="download" class="secondary">Download JSON</button>
+      </div>
+      <p class="hint">Results reflect static configuration. Runtime permissions depend on the client, server, and operating system. Reports include visible paths and variable names.</p>
+      <div id="report"></div>
+    </section>
+  </main>
+</body>
+</html>
